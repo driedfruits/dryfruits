@@ -56,7 +56,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               Refresh Page
             </Button>
           </div>
-          {process.env.NODE_ENV === "development" && this.state.error && (
+          {import.meta.env.DEV && this.state.error && (
             <details className="mt-6 text-left text-sm text-muted-foreground max-w-lg">
               <summary className="cursor-pointer hover:text-foreground">
                 Error Details (Dev Only)

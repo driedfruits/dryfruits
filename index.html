@@ -15,9 +15,17 @@
       gtag('config', 'G-RX4PQ0PQG3');
     </script>
 
-    <!-- Per-page <title>, meta, and OG tags are rendered into this <head>
-         at build time by vite-react-ssg via react-helmet-async (see src/components/SEO.tsx).
-         Keep only globally-safe fallbacks here so they don't conflict. -->
+    <!-- Static homepage fallbacks remain readable before JavaScript runs.
+         data-rh lets react-helmet-async replace them with each route's metadata
+         during static generation and client navigation without duplicate tags. -->
+    <title>Dried Tropical Fruit OEM Manufacturer | DFT Indonesia</title>
+    <meta data-rh="true" name="description" content="Indonesia OEM manufacturer of dehydrated tropical dried fruits. Private label, MOQ 800kg, HACCP &amp; Fair Trade certified. Export to 18+ countries." />
+    <meta data-rh="true" property="og:title" content="Dried Tropical Fruit OEM Manufacturer | DFT Indonesia" />
+    <meta data-rh="true" property="og:description" content="Indonesia OEM manufacturer of dehydrated tropical dried fruits. Private label, MOQ 800kg, HACCP &amp; Fair Trade certified. Export to 18+ countries." />
+    <meta data-rh="true" property="og:type" content="website" />
+    <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+    <meta data-rh="true" name="twitter:title" content="Dried Tropical Fruit OEM Manufacturer | DFT Indonesia" />
+    <meta data-rh="true" name="twitter:description" content="Indonesia OEM manufacturer of dehydrated tropical dried fruits. Private label, MOQ 800kg, HACCP &amp; Fair Trade certified. Export to 18+ countries." />
     <meta name="author" content="PT Dried Fruits Total Indonesia" />
     <meta name="robots" content="index, follow" />
   </head>
