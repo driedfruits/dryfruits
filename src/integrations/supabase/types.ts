@@ -36,16 +36,17 @@ export type Database = {
           meta_description: string | null
           meta_title: string | null
           name: string
-          packaging: Json
-          pricing: Json
+          packaging: NonNullable<Json>
+          pricing: NonNullable<Json>
           related_products: string[]
           short_name: string
           sku: string | null
-          specifications: Json
+          specifications: NonNullable<Json>
           tagline: string
           texture: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           applications?: string[]
           availability?: Json | null
@@ -67,12 +68,12 @@ export type Database = {
           meta_description?: string | null
           meta_title?: string | null
           name: string
-          packaging?: Json
-          pricing?: Json
+          packaging?: NonNullable<Json>
+          pricing?: NonNullable<Json>
           related_products?: string[]
           short_name: string
           sku?: string | null
-          specifications?: Json
+          specifications?: NonNullable<Json>
           tagline?: string
           texture?: string | null
           updated_at?: string
@@ -98,12 +99,12 @@ export type Database = {
           meta_description?: string | null
           meta_title?: string | null
           name?: string
-          packaging?: Json
-          pricing?: Json
+          packaging?: NonNullable<Json>
+          pricing?: NonNullable<Json>
           related_products?: string[]
           short_name?: string
           sku?: string | null
-          specifications?: Json
+          specifications?: NonNullable<Json>
           tagline?: string
           texture?: string | null
           updated_at?: string
@@ -117,6 +118,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
