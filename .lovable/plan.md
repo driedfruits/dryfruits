@@ -1,55 +1,55 @@
 ## Goal
 
-Fire a single GA4 `qualify_lead` event for four lead actions (WhatsApp / email / phone link clicks + successful contact form submit), without touching layout, copy, styling, or behavior.
+Make **Email us** the primary contact action across the website, keep the website enquiry form as the secondary option, remove all visitor-facing WhatsApp actions and mentions, and replace the company phone number everywhere with **+62 813 1251 11** (`tel:+62813125111`).
 
-## Approach
+The previous number **+628118797070** must not remain in any website content, links, metadata, or generated pages. The older **+62 857 2528 5059** number currently in `public/llm.html` will also be replaced.
 
-Add one small util module and wire it in two places: a global delegated click listener (mounted once at app start) and the contact form's existing success path.
+## Changes
 
-## Files to add
+### 1. Central contact data and shared email actions
 
-**`src/lib/trackLeadEvents.ts`** — new module, exports:
+- Update `src/data/companyInfo.ts`:
+  - Set `phone` to `+62 813 1251 11`.
+  - Remove the `whatsapp` property.
+  - Keep `email` as `export@dryfruits.biz`.
+- Add a shared `EmailButton` component using the existing button system, with inline, full-width, and floating variants and an optional email subject.
+- Adjust `src/components/CTAButton.tsx` so `mailto:` and `tel:` links do not force a new browser tab.
+- Replace and then delete `src/components/WhatsAppButton.tsx` and `src/hooks/useWhatsApp.ts`.
 
-- `fireQualifyLead(channel, link_url)` — internal helper. Guards `typeof window.gtag === "function"`; otherwise no-op. Sends:
-  ```
-  { lead_channel, link_url, page_path: window.location.pathname }
-  ```
-  If `window.gtag` has never been seen during the session, log a one-time `// TODO: GA4 not detected` console.info (dev only) — no hardcoded Measurement ID.
-- `initLeadTracking()` — attaches ONE delegated `click` listener to `document` (capture phase off, passive). Logic:
-  - `const a = (e.target as Element).closest("a[href]")`; bail if none.
-  - Read `href` (use `a.getAttribute("href")` for `tel:`/`mailto:` to avoid URL normalization, and `a.href` for absolute matches).
-  - Branch:
-    - starts with `tel:` → `"phone"`
-    - starts with `mailto:` → `"email"`
-    - matches `/wa\.me|api\.whatsapp\.com|whatsapp\.com\/send/` → `"whatsapp"`
-    - else: ignore.
-  - Call `fireQualifyLead(channel, href)`. Do NOT `preventDefault`.
-  - Idempotency: module-level `initialized` flag so StrictMode double-invoke / repeated mounts don't double-attach. Returns a no-op cleanup that does NOT remove the listener (keeps it global for the app lifetime; safe because flag prevents duplicates).
-- `trackFormLead()` — thin wrapper: `fireQualifyLead("form", "contact_form")`.
+### 2. Make email the main action across the website
 
-**De-duping clicks**: since `WhatsAppButton` uses a programmatic `window.open` (not a real `<a href>`), the delegated listener will NOT catch it — good, no double-fire risk there. We add an explicit `fireQualifyLead("whatsapp", whatsappUrl)` call inside `useWhatsApp.handleClick` (the single source for all WhatsApp buttons). For real `<a href="https://wa.me/...">` anchors (e.g. in Footer), the delegated listener handles them. No element is both — no double counting.
+- **Header:** change the primary desktop and mobile contact action to **Email us**, opening `mailto:export@dryfruits.biz`.
+- **Home final CTA:** make **Email us** primary and **Request a Quote** the secondary form action; remove WhatsApp.
+- **Contact page:** replace the hero's phone/WhatsApp action pair with **Email us** primary and **Use the enquiry form** secondary. Keep the new phone number as a call link, rename “Phone / WhatsApp” to “Phone,” and update the Quick Contact card to email and call actions only.
+- **Mobile bottom navigation:** replace the WhatsApp tab with an **Email** tab using a mail icon and the existing 48px minimum touch target.
+- **Global layout:** replace the floating WhatsApp button with the shared floating email action.
+- **Product pages and sticky inquiry bar:** replace WhatsApp with email actions while keeping quote-form links available.
+- **FAQ, Samples, Private Label, and Storage Guide pages:** replace WhatsApp prompts and buttons with email-first copy and actions, retaining the relevant enquiry forms as the next option.
+- **Contact form error message:** direct visitors to `export@dryfruits.biz` instead of WhatsApp. Do not change form validation, submission delivery, hidden page/website fields, or UTM tracking.
 
-## Files to edit
+### 3. Remove WhatsApp-specific styling and documentation
 
-1. **`src/main.tsx`** — inside the existing `isClient` block, call `initLeadTracking()` once alongside `captureUtmParams()`.
+- Remove the WhatsApp button variant from `src/components/ui/button.tsx`.
+- Remove WhatsApp color tokens from `src/index.css` and `tailwind.config.ts`; change any retained glow styling to use the primary brand color.
+- Remove WhatsApp examples from the public `/design-system` page.
+- Update `DESIGN.md` to document `EmailButton` instead of `WhatsAppButton` and remove obsolete WhatsApp design tokens.
 
-2. **`src/hooks/useWhatsApp.ts`** — in `handleClick`, add one line: `fireQualifyLead("whatsapp", whatsappUrl)` before `window.open`. (Existing `trackGA4Event("whatsapp_click", …)` stays — separate event, untouched.)
+### 4. Update analytics
 
-3. **`src/components/forms/ContactForm.tsx`** — in `handleSubmit`, inside the existing `if (result.success)` branch (after validation passes and Web3Forms confirms success), call `trackFormLead()`. No other changes.
+- Update `src/lib/trackLeadEvents.ts` to remove the WhatsApp channel, URL matching, and `trackWhatsAppLead` helper.
+- Keep email, phone, and successful form `qualify_lead` tracking unchanged.
 
-## Non-goals / explicit no-ops
+### 5. Update public metadata and structured contact information
 
-- No new GA4 install, no Measurement ID, no script tag changes.
-- No changes to `ContactForm` validation, UI, copy, or submit behavior beyond the one tracking call on success.
-- No changes to existing `trackGA4Event` helper or other analytics events.
-- `CatalogForm` and other forms are NOT contact forms — not in scope per spec ("the contact form").
-- Phone/email/WhatsApp anchors elsewhere (Header, Footer, ContactPage, MobileBottomNav, product pages) need no per-component edits — the delegated listener covers them all, including dynamically added links.
+- Update `public/humans.txt`, `public/llms.txt`, and both the JSON-LD and visible contact section in `public/llm.html` with the new phone number and email-first contact details.
+- Remove all WhatsApp contact mentions from those files.
+- Organization and LocalBusiness structured data will inherit the new phone number from `companyInfo.ts`.
+- Leave WhatsApp crawler user-agent names in `public/robots.txt` and the Cloudflare prerender worker unchanged; they identify crawlers and are not visitor contact options.
 
 ## Verification
 
-- Click a `tel:` link in ContactPage → one `qualify_lead` with `lead_channel:"phone"`.
-- Click a `mailto:` link → `"email"`.
-- Click the floating WhatsApp button (programmatic) → one event via `useWhatsApp`.
-- Click a Footer WhatsApp `<a href="https://wa.me/...">` → one event via delegated listener.
-- Submit the contact form with invalid fields → no event. Submit with valid fields and Web3Forms success → one `"form"` event.
-- Open DevTools with `window.gtag` undefined → no errors, single dev-only info log.
+- Search the project for `628118797070`, formatted variants of the old number, `6285725285059`, `wa.me`, and visitor-facing `WhatsApp` references; confirm only unrelated crawler identifiers remain.
+- Check desktop and mobile pages in the browser: header, home CTA, contact page, product page, samples page, mobile navigation, and floating action.
+- Confirm every **Email us** action uses `mailto:export@dryfruits.biz`, form actions still open the correct enquiry form, and every call link uses `tel:+62813125111`.
+- Confirm no WhatsApp buttons or contact mentions are visible.
+- Run the production static-site build and inspect generated HTML for the new contact details, ensuring the old numbers and WhatsApp contact links are absent.
