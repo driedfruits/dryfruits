@@ -8,6 +8,7 @@ import { WEB3FORMS_ACCESS_KEY } from "@/lib/constants";
 import { trackGA4Event, trackFBPixelEvent } from "@/lib/analytics";
 import { trackFormLead } from "@/lib/trackLeadEvents";
 import { getUtmParams } from "@/lib/utm";
+import { companyInfo } from "@/data/companyData";
 
 interface ContactFormProps {
   variant?: "contact" | "quote" | "sample";
@@ -121,7 +122,7 @@ export function ContactForm({ variant = "contact", preselectedProduct, className
     } catch {
       toast({
         title: "Something went wrong",
-        description: "Please try again or contact us via WhatsApp.",
+        description: `Please try again or email us at ${companyInfo.email}.`,
         variant: "destructive",
       });
     } finally {

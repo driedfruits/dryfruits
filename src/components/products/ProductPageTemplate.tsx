@@ -6,8 +6,8 @@ import { companyInfo } from "@/data/companyData";
 import { useProducts } from "@/contexts/ProductsContext";
 import { SEO } from "@/components/SEO";
 import { getCategorySocialImage } from "@/lib/socialImages";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { PrimaryButton, SecondaryButton } from "@/components/CTAButton";
+import { EmailButton } from "@/components/EmailButton";
+import { SecondaryButton } from "@/components/CTAButton";
 import { Badge } from "@/components/ui/badge";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { cn } from "@/lib/utils";
@@ -198,10 +198,15 @@ export function ProductPageTemplate({ product }: ProductPageTemplateProps) {
 
                 {/* CTA Buttons */}
                 <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                  <PrimaryButton to="/contact" size="lg" className="w-full sm:w-auto">
+                  <EmailButton
+                    variant="full"
+                    size="lg"
+                    subject={`Bulk ${product.shortName} enquiry`}
+                  />
+                  <SecondaryButton to="/contact" size="lg" className="w-full sm:w-auto">
                     <FileText className="h-5 w-5 mr-2" />
                     Request Bulk Quote
-                  </PrimaryButton>
+                  </SecondaryButton>
                   <SecondaryButton to="/samples" size="lg" className="w-full sm:w-auto">
                     <Package className="h-5 w-5 mr-2" />
                     Get Free Samples
@@ -243,14 +248,14 @@ export function ProductPageTemplate({ product }: ProductPageTemplateProps) {
               Get in touch with our export team for pricing, samples, and custom requirements.
             </p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3">
-              <PrimaryButton to="/contact" size="lg" className="w-full sm:w-auto">
-                Request Quote
-              </PrimaryButton>
-              <WhatsAppButton 
-                variant="full" 
+              <EmailButton
+                variant="full"
                 size="lg"
-                message={`Hi! I want to order bulk ${product.shortName}. Please share pricing and availability.`}
+                subject={`Bulk ${product.shortName} pricing and availability`}
               />
+              <SecondaryButton to="/contact" size="lg" className="w-full sm:w-auto">
+                Request Quote
+              </SecondaryButton>
             </div>
           </div>
         </section>

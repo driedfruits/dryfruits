@@ -1,6 +1,6 @@
 import { memo } from "react";
-import { PrimaryButton, SecondaryButton } from "@/components/CTAButton";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { SecondaryButton } from "@/components/CTAButton";
+import { EmailButton } from "@/components/EmailButton";
 
 export const FinalCTASection = memo(function FinalCTASection() {
   return (
@@ -19,13 +19,13 @@ export const FinalCTASection = memo(function FinalCTASection() {
           Whether you need samples, quotes, or have questions - our export team is ready to help.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <PrimaryButton to="/contact" size="xl">
+          <EmailButton size="xl" />
+          <SecondaryButton to="/contact" size="lg">
             Request a Quote
-          </PrimaryButton>
+          </SecondaryButton>
           <SecondaryButton to="/samples" size="lg">
             Request Samples
           </SecondaryButton>
-          <WhatsAppButton variant="full" size="lg" />
         </div>
       </div>
     </section>

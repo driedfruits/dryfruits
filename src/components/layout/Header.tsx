@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { PrimaryButton, SecondaryButton, IconButton } from "@/components/CTAButton";
+import { SecondaryButton, IconButton } from "@/components/CTAButton";
+import { EmailButton } from "@/components/EmailButton";
 import { Menu, X, Leaf } from "lucide-react";
 
 const navigation = [
@@ -52,9 +53,8 @@ export function Header() {
           <SecondaryButton to="/samples" size="sm">
             Free Samples
           </SecondaryButton>
-          <PrimaryButton to="/contact" size="sm">
-            Contact
-          </PrimaryButton>
+          <EmailButton size="sm" />
+          <SecondaryButton to="/contact" size="sm">Enquiry form</SecondaryButton>
         </div>
 
         {/* Mobile Menu Button */}
@@ -91,9 +91,10 @@ export function Header() {
               <SecondaryButton to="/samples" className="w-full" onClick={() => setMobileMenuOpen(false)}>
                 Free Samples
               </SecondaryButton>
-              <PrimaryButton to="/contact" className="w-full" onClick={() => setMobileMenuOpen(false)}>
-                Contact
-              </PrimaryButton>
+              <EmailButton className="w-full" onClick={() => setMobileMenuOpen(false)} />
+              <SecondaryButton to="/contact" className="w-full" onClick={() => setMobileMenuOpen(false)}>
+                Enquiry form
+              </SecondaryButton>
             </div>
           </div>
         </div>

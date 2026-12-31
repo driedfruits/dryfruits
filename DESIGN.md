@@ -50,8 +50,6 @@ The visual identity uses **tropical greens**, **earthy browns**, and **warm gold
 | `--earth-brown-dark` | `30 40% 15%` | `30 25% 75%` |
 | `--gold` | `45 90% 50%` | — |
 | `--gold-light` | `45 80% 70%` | — |
-| `--whatsapp` | `142 70% 45%` | — |
-| `--whatsapp-hover` | `142 70% 38%` | — |
 
 ### Contrast Utilities
 
@@ -194,7 +192,6 @@ Centered:   Yes (mx-auto)
 | `secondary` | `bg-secondary text-secondary-foreground hover:bg-secondary/80` |
 | `ghost` | `hover:bg-accent hover:text-accent-foreground` |
 | `link` | `text-primary underline-offset-4 hover:underline` |
-| `whatsapp` | `bg-whatsapp text-primary-foreground hover:bg-whatsapp-hover shadow-soft` |
 | `accent` | `bg-accent text-accent-foreground hover:bg-accent/90 shadow-soft` |
 | `gold` | `bg-gradient-to-r from-gold to-gold-light text-earth-brown-dark font-semibold hover:opacity-90` |
 
@@ -218,7 +215,7 @@ Use centralized button components from `src/components/CTAButton.tsx`:
 - `AccentButton` — accent variant
 - `GoldButton` — gold gradient variant
 - `IconButton` — ghost icon variant
-- `WhatsAppButton` — floating, inline, or full variants
+- `EmailButton` — floating, inline, or full variants
 
 ---
 
@@ -230,7 +227,7 @@ Use centralized button components from `src/components/CTAButton.tsx`:
 |------|-------------|
 | `accordion-down/up` | Radix accordion expand/collapse |
 | `float` | Gentle 10px vertical bob (3s loop) |
-| `pulse-glow` | WhatsApp button shadow pulse (4s loop) |
+| `pulse-glow` | Primary-color shadow pulse (4s loop) |
 | `fadeIn` | Opacity 0→1 (0.5s) |
 | `slideUp` | Translate Y 20px→0 + fade (0.5s) |
 | `scaleIn` | Scale 0.95→1 + fade (0.3s) |
@@ -336,7 +333,7 @@ Activated via `.dark` class on `<html>`. Key overridden tokens:
 | `AccentButton` | Same as CTAButton | `variant="accent"` preset |
 | `GoldButton` | Same as CTAButton | `variant="gold"` gradient preset |
 | `IconButton` | Same as CTAButton | `variant="ghost" size="icon"` preset |
-| `WhatsAppButton` | `message?`, `className?`, `variant?: "floating" \| "inline" \| "full"`, `size?` | Floating FAB, inline chip, or full button |
+| `EmailButton` | `subject?`, `className?`, `variant?: "floating" \| "inline" \| "full"`, `size?`, `onClick?` | Email link using companyInfo; floating, inline, or full button |
 
 ### UI Primitives
 
@@ -385,5 +382,5 @@ Activated via `.dark` class on `<html>`. Key overridden tokens:
 | `tailwind.config.ts` | Tailwind theme extensions, color mappings |
 | `src/components/ui/button.tsx` | Button variants & sizes (cva) |
 | `src/components/CTAButton.tsx` | Centralized CTA button components |
-| `src/components/WhatsAppButton.tsx` | WhatsApp button (floating/inline/full) |
+| `src/components/EmailButton.tsx` | Email button (floating/inline/full) |
 | `src/pages/DesignSystemPage.tsx` | Interactive design system page (`/design-system`) |

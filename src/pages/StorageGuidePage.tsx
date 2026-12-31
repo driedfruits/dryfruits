@@ -1,8 +1,8 @@
 import { Layout } from "@/components/layout";
 import { SEO } from "@/components/SEO";
 import { socialImages } from "@/lib/socialImages";
-import { PrimaryButton } from "@/components/CTAButton";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { SecondaryButton } from "@/components/CTAButton";
+import { EmailButton } from "@/components/EmailButton";
 import { Link } from "react-router-dom";
 import { 
   Thermometer, 
@@ -376,14 +376,14 @@ export default function StorageGuidePage() {
             conditions and product requirements.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <PrimaryButton to="/contact" size="lg">
-              Contact Technical Team
-            </PrimaryButton>
-            <WhatsAppButton 
+            <EmailButton
               variant="full" 
               size="lg"
-              message="Hi! I need storage guidance for my warehouse. Can you help with temperature and humidity recommendations?"
+              subject="Hi! I need storage guidance for my warehouse. Can you help with temperature and humidity recommendations?"
             />
+            <SecondaryButton to="/contact" size="lg">
+              Contact Technical Team
+            </SecondaryButton>
           </div>
         </div>
       </section>

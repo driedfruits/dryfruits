@@ -52,7 +52,7 @@ export function Footer() {
                 <Mail className="h-5 w-5 shrink-0" aria-hidden="true" />
                 {companyInfo.email}
               </a>
-              <a href={`tel:${companyInfo.phone}`} className="flex items-center gap-3 py-2 min-h-[48px] text-base text-on-dark-muted hover:text-primary transition-colors">
+              <a href={`tel:${companyInfo.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 py-2 min-h-[48px] text-base text-on-dark-muted hover:text-primary transition-colors">
                 <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
                 {companyInfo.phone}
               </a>

@@ -131,8 +131,6 @@ const COLOR_GROUPS = [
       { name: "Earth Brown Dark", varName: "--earth-brown-dark" },
       { name: "Gold", varName: "--gold" },
       { name: "Gold Light", varName: "--gold-light" },
-      { name: "WhatsApp", varName: "--whatsapp" },
-      { name: "WhatsApp Hover", varName: "--whatsapp-hover" },
     ],
   },
   {
@@ -169,7 +167,7 @@ const BODY_SIZES = [
 const SPACING_SCALE = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
 
 const BUTTON_VARIANTS = [
-  "default", "outline", "outline-light", "secondary", "ghost", "link", "whatsapp", "accent", "gold", "destructive"
+  "default", "outline", "outline-light", "secondary", "ghost", "link", "accent", "gold", "destructive"
 ] as const;
 
 const BUTTON_SIZES = ["sm", "default", "lg", "xl", "icon"] as const;
@@ -465,7 +463,7 @@ export default function DesignSystemPage() {
                 <tr className="border-b border-border/50"><td className="py-2 pr-4 font-mono text-xs">.animate-scale-in</td><td className="py-2 pr-4">0.3s</td><td className="py-2">Modals, popovers</td></tr>
                 <tr className="border-b border-border/50"><td className="py-2 pr-4 font-mono text-xs">.animate-content-reveal</td><td className="py-2 pr-4">0.4s</td><td className="py-2">Content sections</td></tr>
                 <tr className="border-b border-border/50"><td className="py-2 pr-4 font-mono text-xs">.animate-blur-up</td><td className="py-2 pr-4">0.5s</td><td className="py-2">Image loading transitions</td></tr>
-                <tr className="border-b border-border/50"><td className="py-2 pr-4 font-mono text-xs">.animate-float</td><td className="py-2 pr-4">3s ∞</td><td className="py-2">Floating elements (WhatsApp)</td></tr>
+                <tr className="border-b border-border/50"><td className="py-2 pr-4 font-mono text-xs">.animate-float</td><td className="py-2 pr-4">3s ∞</td><td className="py-2">Floating elements (Email)</td></tr>
                 <tr><td className="py-2 pr-4 font-mono text-xs">.animate-pulse-glow</td><td className="py-2 pr-4">4s ∞</td><td className="py-2">Glowing attention elements</td></tr>
               </tbody>
             </table>
@@ -776,7 +774,6 @@ export default function DesignSystemPage() {
               <Badge variant="destructive">Destructive</Badge>
               <Badge className="bg-tropical-green text-on-primary">Organic</Badge>
               <Badge className="bg-gold text-earth-brown-dark">Premium</Badge>
-              <Badge className="bg-whatsapp text-on-primary">WhatsApp</Badge>
             </div>
           </SubSection>
         </section>

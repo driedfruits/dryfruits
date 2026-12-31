@@ -4,8 +4,8 @@ import { socialImages } from "@/lib/socialImages";
 import { faqItems, companyInfo } from "@/data/companyData";
 import { generateBreadcrumbSchema, generateFAQSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/constants";
-import { PrimaryButton } from "@/components/CTAButton";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { SecondaryButton } from "@/components/CTAButton";
+import { EmailButton } from "@/components/EmailButton";
 import { FAQAccordion } from "@/components/ui/faq-accordion";
 
 const breadcrumbItems = [
@@ -69,13 +69,13 @@ export default function FAQPage() {
               Still Have Questions?
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Our export team is here to help. Reach out via email or WhatsApp for quick responses.
+              Our export team is here to help. Email us or submit an enquiry through our website.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <PrimaryButton to="/contact">
-                Contact Us
-              </PrimaryButton>
-              <WhatsAppButton variant="full" />
+              <EmailButton variant="full" />
+              <SecondaryButton to="/contact">
+                Use the enquiry form
+              </SecondaryButton>
             </div>
           </div>
         </div>

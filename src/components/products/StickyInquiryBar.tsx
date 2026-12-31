@@ -1,6 +1,6 @@
 import { type Product } from "@/data/companyData";
-import { PrimaryButton } from "@/components/CTAButton";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { SecondaryButton } from "@/components/CTAButton";
+import { EmailButton } from "@/components/EmailButton";
 import { FileText } from "lucide-react";
 
 interface StickyInquiryBarProps {
@@ -19,14 +19,14 @@ export function StickyInquiryBar({ product }: StickyInquiryBarProps) {
             <p className="text-sm text-muted-foreground">{product.pricing.fobBase}</p>
           </div>
           <div className="flex gap-2">
-            <PrimaryButton to="/contact" size="sm">
-              <FileText className="h-4 w-4 mr-1" />
-              Quote
-            </PrimaryButton>
-            <WhatsAppButton 
-              message={`Hi! I'm interested in bulk ${product.name}. MOQ: ${product.pricing.moq}`}
+            <EmailButton
+              subject={`Hi! I'm interested in bulk ${product.name}. MOQ: ${product.pricing.moq}`}
               size="sm"
             />
+            <SecondaryButton to="/contact" size="sm">
+              <FileText className="h-4 w-4 mr-1" />
+              Quote
+            </SecondaryButton>
           </div>
         </div>
       </div>

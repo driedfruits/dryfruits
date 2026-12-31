@@ -118,10 +118,6 @@ export default {
   				light: 'hsl(var(--earth-brown-light))',
   				dark: 'hsl(var(--earth-brown-dark))'
   			},
-  			whatsapp: {
-  				DEFAULT: 'hsl(var(--whatsapp))',
-  				hover: 'hsl(var(--whatsapp-hover))'
-  			},
   			gold: {
   				DEFAULT: 'hsl(var(--gold))',
   				light: 'hsl(var(--gold-light))'
@@ -159,10 +155,10 @@ export default {
   			},
   			'pulse-glow': {
   				'0%, 100%': {
-  					boxShadow: '0 0 15px hsl(var(--whatsapp) / 0.3)'
+					boxShadow: '0 0 15px hsl(var(--primary) / 0.3)'
   				},
   				'50%': {
-  					boxShadow: '0 0 30px hsl(var(--whatsapp) / 0.5)'
+					boxShadow: '0 0 30px hsl(var(--primary) / 0.5)'
   				}
   			}
   		},

@@ -274,7 +274,7 @@ export default function AboutPage() {
                   <div>
                     <p className="text-sm text-muted-foreground">Contact Phone</p>
                     <a 
-                      href={`tel:${companyInfo.phone}`} 
+                      href={`tel:${companyInfo.phone.replace(/\s/g, "")}`}
                       className="font-semibold text-primary hover:underline"
                     >
                       {companyInfo.phone}

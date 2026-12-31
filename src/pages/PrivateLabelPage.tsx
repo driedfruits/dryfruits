@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/constants";
 import { ContactForm } from "@/components/forms";
 import { companyInfo } from "@/data/companyData";
 import { PrimaryButton } from "@/components/CTAButton";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { EmailButton } from "@/components/EmailButton";
 import { 
   Package, 
   Palette, 
@@ -198,9 +198,9 @@ export default function PrivateLabelPage() {
 
             <div className="mt-8 text-center">
               <p className="text-muted-foreground mb-4">Or contact us directly</p>
-              <WhatsAppButton 
+              <EmailButton
                 variant="full" 
-                message="Hi! I'm interested in private label/OEM services. Can we discuss?"
+                subject="Hi! I'm interested in private label/OEM services. Can we discuss?"
               />
             </div>
           </div>

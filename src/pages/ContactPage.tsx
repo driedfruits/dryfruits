@@ -3,8 +3,8 @@ import { SEO } from "@/components/SEO";
 import { socialImages } from "@/lib/socialImages";
 import { generateBreadcrumbSchema } from "@/lib/schema";
 import { ContactForm } from "@/components/forms";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { PrimaryButton } from "@/components/CTAButton";
+import { EmailButton } from "@/components/EmailButton";
+import { SecondaryButton, SecondaryLightButton } from "@/components/CTAButton";
 import { companyInfo, socialLinks } from "@/data/companyData";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { socialIcons } from "@/lib/socialIcons";
@@ -20,7 +20,7 @@ export default function ContactPage() {
     <Layout>
       <SEO
         title="Request a Bulk Quote - Contact DFT Indonesia"
-        description={`Contact ${companyInfo.shortName} export team for bulk quotes and inquiries. Phone: ${companyInfo.phone}. Email: ${companyInfo.email}. Response within 24 hours.`}
+        description={`Email ${companyInfo.email} or use our website enquiry form for bulk dried fruit quotes. Call ${companyInfo.phone}.`}
         keywords={["contact dried fruit supplier", "bulk quote request", "Indonesian exporter contact", "wholesale dried fruit inquiry"]}
         canonical="/contact"
         ogImage={socialImages.contact}
@@ -42,15 +42,10 @@ export default function ContactPage() {
               Get in touch with our export team. We typically respond within 24 hours.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a
-                href={`tel:${companyInfo.phone.replace(/\s/g, "")}`}
-                className="inline-flex items-center gap-3 rounded-xl bg-background/10 backdrop-blur px-6 py-4 min-h-[56px] text-primary-foreground border border-primary-foreground/20 hover:bg-background/20 transition-colors"
-                aria-label={`Call ${companyInfo.phone}`}
-              >
-                <Phone className="h-6 w-6" />
-                <span className="text-lg font-semibold tracking-wide">{companyInfo.phone}</span>
-              </a>
-              <WhatsAppButton variant="full" size="lg" />
+              <EmailButton size="lg" />
+              <SecondaryLightButton href="#enquiry-form" size="lg">
+                Use the enquiry form
+              </SecondaryLightButton>
             </div>
           </div>
         </div>
@@ -85,7 +80,7 @@ export default function ContactPage() {
                     <Phone className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <p className="font-medium text-foreground">Phone / WhatsApp</p>
+                    <p className="font-medium text-foreground">Phone</p>
                     <a 
                       href={`tel:${companyInfo.phone.replace(/\s/g, "")}`}
                       className="text-muted-foreground hover:text-primary transition-colors"
@@ -120,17 +115,17 @@ export default function ContactPage() {
               <div className="mt-8 p-6 rounded-xl bg-muted">
                 <h3 className="font-semibold text-foreground mb-2">Quick Contact</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Reach our export team instantly — tap to call or chat.
+                  Email our export team or use the enquiry form. Phone calls are also available.
                 </p>
                 <div className="space-y-2">
-                  <PrimaryButton
+                  <EmailButton variant="full" className="w-full sm:w-full" />
+                  <SecondaryButton
                     href={`tel:${companyInfo.phone.replace(/\s/g, "")}`}
                     className="w-full"
                   >
                     <Phone className="h-5 w-5" />
                     Call {companyInfo.phone}
-                  </PrimaryButton>
-                  <WhatsAppButton variant="full" className="w-full" />
+                  </SecondaryButton>
                 </div>
               </div>
 
@@ -159,7 +154,7 @@ export default function ContactPage() {
 
             {/* Contact Form */}
             <div className="lg:col-span-2">
-              <div className="rounded-2xl bg-card p-8 shadow-soft">
+              <div id="enquiry-form" className="scroll-mt-24 rounded-2xl bg-card p-8 shadow-soft">
                 <ContactForm variant="quote" />
               </div>
             </div>

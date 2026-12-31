@@ -5,7 +5,7 @@ import { generateBreadcrumbSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/constants";
 import { ContactForm } from "@/components/forms";
 import { companyInfo } from "@/data/companyData";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { EmailButton } from "@/components/EmailButton";
 import { Package, CheckCircle, Clock, Truck } from "lucide-react";
 
 const breadcrumbItems = [
@@ -85,13 +85,13 @@ export default function SamplesPage() {
               </div>
 
               <div className="rounded-xl bg-muted p-6">
-                <h3 className="font-semibold text-foreground mb-3">Prefer to chat first?</h3>
+                <h3 className="font-semibold text-foreground mb-3">Prefer to email first?</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Reach out on WhatsApp to discuss your sample requirements
+                  Email our export team to discuss your sample requirements.
                 </p>
-                <WhatsAppButton 
+                <EmailButton
                   variant="full"
-                  message="Hi! I'd like to request product samples. Can you help?"
+                  subject="Hi! I'd like to request product samples. Can you help?"
                 />
               </div>
             </div>

@@ -1,7 +1,7 @@
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { MobileBottomNav } from "./MobileBottomNav";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { EmailButton } from "@/components/EmailButton";
 import { ORGANIZATION_SCHEMA_STRING, LOCAL_BUSINESS_SCHEMA_STRING } from "@/lib/schema";
 
 interface LayoutProps {
@@ -30,8 +30,8 @@ export function Layout({ children }: LayoutProps) {
       <Header />
       <main id="main-content" className="flex-1 pb-16 lg:pb-0">{children}</main>
       <Footer />
-      {/* Floating WhatsApp - hidden on mobile, shown on desktop */}
-      <WhatsAppButton variant="floating" className="hidden lg:flex" />
+      {/* Floating email - hidden on mobile, shown on desktop */}
+      <EmailButton variant="floating" className="hidden lg:flex" />
       {/* Mobile bottom navigation */}
       <MobileBottomNav />
     </div>

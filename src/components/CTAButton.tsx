@@ -19,9 +19,10 @@ export function CTAButton({ to, href, children, ...props }: CTAButtonProps) {
   }
   
   if (href) {
+    const isContactLink = /^(mailto:|tel:|#)/i.test(href);
     return (
       <Button asChild {...props}>
-        <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+        <a href={href} target={isContactLink ? undefined : "_blank"} rel={isContactLink ? undefined : "noopener noreferrer"}>{children}</a>
       </Button>
     );
   }

@@ -6,8 +6,7 @@ export const companyInfo = {
   established: 2015,
   
   // Contact
-  phone: "+62 811 8797 070",
-  whatsapp: "+628118797070",
+  phone: "+62 813 1251 11",
   email: "export@dryfruits.biz",
   
   // Address
